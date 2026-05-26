@@ -1,0 +1,13 @@
+--c) Employees earning above the average salary in their department
+
+SELECT e.name,
+       e.salary,
+       d.name AS department_name
+FROM employees e
+JOIN departments d
+ON e.department_id = d.id
+WHERE e.salary > (
+    SELECT AVG(salary)
+    FROM employees
+    WHERE department_id = e.department_id
+);

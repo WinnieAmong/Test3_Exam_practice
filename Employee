@@ -1,0 +1,10 @@
+--a) Highest paid employee in each department
+
+SELECT DISTINCT ON (d.id)
+       d.name AS department_name,
+       e.name AS employee_name,
+       e.salary
+FROM employees e
+JOIN departments d
+ON e.department_id = d.id
+ORDER BY d.id, e.salary DESC;
